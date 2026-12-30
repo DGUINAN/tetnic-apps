@@ -1,0 +1,1328 @@
+{
+  "about": "Jag's guided tour: one list of explanations for the app and the portal. Each page has steps; each step names the element it highlights (id = the element's tour id on that page) and says what it is, why it is there and what it does. Served at /user/assets/tour/tour.json; the app keeps a copy for when the tetnic cannot be reached. Plain words; no internals; every text checked against the screen.",
+  "version": 1,
+  "pages": {
+    "app/admin/telemetry": {
+      "title": "Telemetry",
+      "steps": [
+        {
+          "id": "health",
+          "title": "How the tetnic is",
+          "what": "A short verdict on this tetnic: all is well, something to look at, or a problem.",
+          "why": "So you see at once whether anything needs you, without reading every number.",
+          "does": "Lists each check that is not fine, with what it found and what to do about it."
+        },
+        {
+          "id": "gpu",
+          "title": "Graphics card",
+          "what": "Each graphics card of this machine: its name, temperature, how busy it is and how much of its memory is used.",
+          "why": "The models run on these cards. A hot, full or idle card tells you how hard the machine works.",
+          "does": "Updates every few seconds. The small graphs below it start when you open this page and grow while it stays open."
+        },
+        {
+          "id": "machine",
+          "title": "Machine",
+          "what": "The computer itself: processors, memory and disk.",
+          "why": "A tetnic is also a program on a computer. When the computer is short of something, everything on it slows down.",
+          "does": "Shows the numbers of this moment."
+        },
+        {
+          "id": "range",
+          "title": "Over time",
+          "what": "How far back the graphs below look: one hour, a day, a week or a month.",
+          "why": "Some things only show over a long time, like a disk that fills up slowly.",
+          "does": "Tap a span to redraw every graph below for that span. These graphs come from what the tetnic recorded, not only from while this page was open."
+        },
+        {
+          "id": "scope",
+          "title": "This member or the whole group",
+          "what": "Whether the graphs show only this tetnic, or every member of its group together.",
+          "why": "A group works as one. Seeing all members side by side shows whether one of them is the odd one out.",
+          "does": "Whole group asks the other members for their numbers and says how many answered."
+        },
+        {
+          "id": "models",
+          "title": "Models, all requests",
+          "what": "How the models on this tetnic answered: how many requests, how fast the first word came and how fast the rest followed.",
+          "why": "Speed is what the people asking feel. A slow first word usually means a busy or overloaded engine.",
+          "does": "Counts every request to every model, from the chat, from routes and from agents."
+        },
+        {
+          "id": "history",
+          "title": "Tetnic over time",
+          "what": "The tetnic's own work over the chosen span: calls, tokens, connections.",
+          "why": "To see when it is busy and when it is quiet, and whether that changes.",
+          "does": "Draws what the tetnic recorded each minute."
+        },
+        {
+          "id": "state",
+          "title": "State",
+          "what": "The tetnic's blockchain: how far it is, and whether it keeps up with its group.",
+          "why": "Every payment and decision is in the blockchain. A tetnic that falls behind answers with old information.",
+          "does": "Shows the newest block and how long ago it came."
+        },
+        {
+          "id": "group",
+          "title": "Group",
+          "what": "The members of this tetnic's group and whether each one is reachable.",
+          "why": "The group decides together. Too many missing members and it cannot decide.",
+          "does": "Lists each member with its state."
+        }
+      ]
+    },
+    "app/home": {
+      "title": "Home",
+      "steps": [
+        {
+          "id": "ring",
+          "title": "The ring",
+          "what": "One picture of what you have: each coin in your wallets as a slice of the ring, the biggest share the widest slice, the whole in the middle.",
+          "why": "So you see the shape of your money at a glance, without reading a list of numbers.",
+          "does": "Tap the ring, or the words under it, to switch to the tokens your keys used in the last 24 hours. Before you have a key it is the way to get one."
+        },
+        {
+          "id": "actions",
+          "title": "The four buttons",
+          "what": "Receive, Send, Load key and Scan.",
+          "why": "The four things people come to a wallet for, on the first screen you see.",
+          "does": "Receive and Send open the wallet with that job ready. Load key brings an access key that a wallet of yours owns. Scan reads a tetnic's code to connect to it."
+        },
+        {
+          "id": "needs",
+          "title": "Needs you",
+          "what": "Things that wait on you: a key with nothing left, a message that did not get through, a proposal the group is asking you about.",
+          "why": "So nothing important sits unnoticed behind the pages.",
+          "does": "A tap opens the page that answers it."
+        },
+        {
+          "id": "wallets",
+          "title": "Your wallets",
+          "what": "The wallets this phone can pay from, fullest first, each with a small line of how its balance moved.",
+          "why": "Coins of two groups are never added together, so they are listed apart.",
+          "does": "A tap opens the Wallet page: all your wallets, with Send and Receive on the one you choose."
+        },
+        {
+          "id": "engine",
+          "title": "The engine",
+          "what": "The model this tetnic is running now, and whether it answers: up, down, no answer, or outside when the tetnic has no engine of its own.",
+          "why": "When the chat is slow, this is where you see why.",
+          "does": "Asked every few seconds, with how fast it writes and reads."
+        },
+        {
+          "id": "keys",
+          "title": "Your access keys",
+          "what": "The keys this phone uses on this tetnic, and what they used in the last 24 hours.",
+          "why": "Every chat, agent and call is paid for by a key. This is where you see if one is empty.",
+          "does": "A tap opens the wallet page, where each key is listed."
+        },
+        {
+          "id": "markets",
+          "title": "Markets",
+          "what": "The prices of a few pairs on the exchange your tetnic trades on, with the venue named.",
+          "why": "Coins of a group are priced somewhere; you should know which place the number came from.",
+          "does": "A trial venue says it is a trial: the money in it is not real. A tap opens that pair."
+        },
+        {
+          "id": "agents",
+          "title": "Agents",
+          "what": "The agents of this tetnic that are working, by their names.",
+          "why": "An agent keeps working after you close the app; this tells you one is still running.",
+          "does": "A tap opens the playground, where you start one, watch it and stop it."
+        },
+        {
+          "id": "chats",
+          "title": "Last chats",
+          "what": "The chats you had with the models, newest first, each with the model it used and when.",
+          "why": "So you can go on where you stopped.",
+          "does": "A tap opens that conversation in the chat."
+        }
+      ]
+    },
+    "app/machines": {
+      "title": "My machines",
+      "steps": [
+        {
+          "id": "range",
+          "title": "How far back",
+          "what": "The stretch of time everything on this page covers.",
+          "why": "A quiet hour and a quiet week mean different things.",
+          "does": "Tap another one and the numbers and graphs are asked for again."
+        },
+        {
+          "id": "status",
+          "title": "What needs you",
+          "what": "The most urgent thing on any of your machines, with the machine's name, or \"All well.\"",
+          "why": "So you see in one line whether you have to do anything.",
+          "does": "Red is a problem now: a machine that does not answer, a card or a disk at its limit, or work the group has accepted that has been waiting for minutes. Yellow is worth a look soon. A group with nothing to do makes no blocks, and that is all well."
+        },
+        {
+          "id": "numbers",
+          "title": "Your machines together",
+          "what": "How many machines answered, the tokens they handled in this time, and the hottest graphics card.",
+          "why": "The size of the whole at a glance.",
+          "does": "\"3 of 4 machines\" means one did not answer. A conversation that one tetnic passed on to another is counted on both."
+        },
+        {
+          "id": "measures",
+          "title": "What to draw",
+          "what": "The measures you can put on the page: tokens, calls, card temperature, processor and free disk.",
+          "why": "You choose what you want to compare.",
+          "does": "Tap one to add its graph, tap it again to take it away."
+        },
+        {
+          "id": "graphs",
+          "title": "The graphs",
+          "what": "One graph for each measure you chose, with a line for each machine, all on the same time axis.",
+          "why": "A hot card and a busy hour stand above each other, so you see what caused what.",
+          "does": "A gap in a line means the machine recorded nothing in that time."
+        },
+        {
+          "id": "machines",
+          "title": "Machine by machine",
+          "what": "Each machine with its tokens, its free disk and the temperature of its card.",
+          "why": "To find the one that is behind the line at the top.",
+          "does": "A tap opens the telemetry of that machine."
+        },
+        {
+          "id": "others",
+          "title": "Your other tetnics",
+          "what": "Tetnics on this phone whose machines you do not see here, and why.",
+          "why": "None of them is left out silently.",
+          "does": "A tap opens the tetnic, where you can choose another key or ask for one."
+        }
+      ]
+    },
+    "app/wallet": {
+      "title": "Wallet",
+      "steps": [
+        {
+          "id": "sendreceive",
+          "title": "Send and Receive",
+          "what": "The two things a wallet is for, at the top of the page.",
+          "why": "So you never have to find the right wallet first.",
+          "does": "Send pays out of one of your wallets; Receive shows an address you can give to someone. If you have no wallet yet, either one starts making one."
+        },
+        {
+          "id": "overview",
+          "title": "All your money",
+          "what": "Everything added up in your local money, then each kind of coin, the most valuable first.",
+          "why": "One number for the whole, so you see the shape of it before the detail.",
+          "does": "Tap a currency to show it in its units, in your money, or both."
+        },
+        {
+          "id": "wallets",
+          "title": "Wallets of your tetnics",
+          "what": "The wallets each group keeps for you, with what is in them and who keeps the key.",
+          "why": "A wallet kept by the tetnic and a wallet kept on this phone are not the same thing: one is signed for you, the other only you can sign.",
+          "does": "A tap opens one wallet: its balance, Send and Receive, and what came and went."
+        },
+        {
+          "id": "coins",
+          "title": "Bitcoin and Ether",
+          "what": "The Bitcoin and Ether wallets this tetnic keeps for you, beside the group's own coins.",
+          "why": "These keys are kept and signed by the tetnic; the app never holds them and cannot export them.",
+          "does": "A tap opens that wallet. New makes one, in your name."
+        },
+        {
+          "id": "keys",
+          "title": "Access keys",
+          "what": "The key this phone uses on each tetnic, its plan, and what is left on it.",
+          "why": "A key is how a tetnic knows you and charges your use to it. A key with nothing left is refused.",
+          "does": "A tap shows that key's use by the hour. Manage, Access keys makes a new one."
+        },
+        {
+          "id": "exchange",
+          "title": "On the exchange",
+          "what": "What an exchange says you hold there, with what is tied up in open orders.",
+          "why": "Money on an exchange is not in your wallets, so it is listed apart and not counted twice.",
+          "does": "The numbers come from the exchange, read when the app loads your venues — not on every look."
+        }
+      ]
+    },
+    "app/chat": {
+      "title": "Chat",
+      "steps": [
+        {
+          "id": "tabs",
+          "title": "Models or People",
+          "what": "Two kinds of chat: with the models, and with other people.",
+          "why": "A model answers you; a room is between people, and runs on your tetnic.",
+          "does": "Tap to switch between them."
+        },
+        {
+          "id": "agent",
+          "title": "Who answers",
+          "what": "The model this chat is talking to, and the tetnic it runs on.",
+          "why": "The same question can go to a different model, or to another tetnic, and the answer is paid for by your key.",
+          "does": "Change opens the models this tetnic offers."
+        },
+        {
+          "id": "thinks",
+          "title": "Where it thinks",
+          "what": "Whether the thinking happens on this tetnic, or on another one the question is routed to.",
+          "why": "A route answers through your tetnic, but the work is done elsewhere and is metered there and here.",
+          "does": "On a phone, tapping it opens the models and routes."
+        },
+        {
+          "id": "chats",
+          "title": "Earlier chats",
+          "what": "The conversations you had, newest first, each with the model it used and when.",
+          "why": "Every conversation keeps its own history, so a new question starts fresh.",
+          "does": "A tap opens that conversation."
+        },
+        {
+          "id": "messages",
+          "title": "The conversation",
+          "what": "Your words on the right, the answers on the left. A chart the model asked for is drawn inside its answer.",
+          "why": "So the words and the numbers are in one place, and nothing in a chart can be tapped by accident.",
+          "does": "It follows the newest text while an answer streams. If you scroll up it leaves you alone, and an arrow brings you back down."
+        },
+        {
+          "id": "input",
+          "title": "Write and send",
+          "what": "One line that grows with your question, and a round button that sends it.",
+          "why": "One place to say what you want.",
+          "does": "The plus starts a new chat. While an answer streams, the square stops it, and anything you write then goes out when that answer finishes."
+        }
+      ]
+    },
+    "app/manage": {
+      "title": "Manage",
+      "steps": [
+        {
+          "id": "adminhint",
+          "title": "You are an administrator",
+          "what": "This phone is an administrator of this tetnic, but the key it uses there has no administrator right, so the Admin pages are hidden.",
+          "why": "Being an administrator and the key you use are two different things.",
+          "does": "The button fetches a key with that right, confirmed with your finger."
+        },
+        {
+          "id": "tetnics",
+          "title": "My tetnics and keys",
+          "what": "Connect a tetnic, the groups this phone knows, your access keys, and signing in to a portal on another screen.",
+          "why": "Everything about who you are on a tetnic, in one place.",
+          "does": "Each row opens its page."
+        },
+        {
+          "id": "happens",
+          "title": "What happens",
+          "what": "Usage, your conversations, your messages, agents, memories, the blockchain and the group's decisions.",
+          "why": "The record of what your keys did and what the group decided.",
+          "does": "Each row opens its page."
+        },
+        {
+          "id": "more",
+          "title": "More",
+          "what": "Exchanges that are not part of your tetnics, and this app's own page with the licences of its fonts.",
+          "why": "The extras, kept out of the way.",
+          "does": "Each row opens its page."
+        }
+      ]
+    },
+    "app/admin": {
+      "title": "Admin",
+      "steps": [
+        {
+          "id": "now",
+          "title": "Right now",
+          "what": "Live, telemetry, all conversations and the log: what this tetnic is doing this second, and what it wrote down.",
+          "why": "When something is wrong, this is where you look first.",
+          "does": "Each row opens its page."
+        },
+        {
+          "id": "who",
+          "title": "Who may do what",
+          "what": "All access keys, the phones that may administer, the developer keys, and the models and routes.",
+          "why": "Administration is mostly about who is allowed, and about what can answer here.",
+          "does": "Each row opens its page."
+        }
+      ]
+    },
+    "app/keys": {
+      "title": "Access keys",
+      "steps": [
+        {
+          "id": "keys",
+          "title": "Your keys on this tetnic",
+          "what": "Every access key that is yours here, what it used today and when it was made. The one this phone uses says this phone.",
+          "why": "A key is what the tetnic charges for your use. A lost phone is stopped here, by ending its key.",
+          "does": "A tap opens one key: its use by the hour, what is left on it, and its fingerprint."
+        },
+        {
+          "id": "new",
+          "title": "New key",
+          "what": "Makes a key for something else: a program, an agent, another computer.",
+          "why": "You do not give out the key this phone uses.",
+          "does": "Opens the form. The key it makes is shown once, so copy it there and then."
+        },
+        {
+          "id": "figures",
+          "title": "Last 24 hours",
+          "what": "This key's calls, the tokens it read and the tokens it wrote, hour by hour.",
+          "why": "To see how a key is being used, and how much.",
+          "does": "Read from the tetnic when the page opens."
+        },
+        {
+          "id": "money",
+          "title": "What is left on the key",
+          "what": "The money on this key and the plan that pays for it, in the tetnic's own words.",
+          "why": "A key with nothing left is refused. This tells you before that happens.",
+          "does": "Shows how much of the load is used up."
+        },
+        {
+          "id": "keyname",
+          "title": "What is it for",
+          "what": "A name for the new key, like my laptop.",
+          "why": "You will have several keys, and the name is how you tell them apart afterwards.",
+          "does": "The key cannot be made until it has a name."
+        },
+        {
+          "id": "rights",
+          "title": "What this key may do",
+          "what": "Models, Exchange, Agent, Memories and Administration. Each one is a door the key may open.",
+          "why": "A key that only chats cannot spend your money. Give each key only what it needs.",
+          "does": "The switches choose the rights. Administration lets it change everything here, so only for programs you trust fully."
+        },
+        {
+          "id": "make",
+          "title": "Make the key",
+          "what": "The last step. Your finger confirms it.",
+          "why": "A new key is a new way to spend, so the phone asks for you, not for a password.",
+          "does": "Shows the key one time, with a Copy button. It cannot be shown again."
+        }
+      ]
+    },
+    "app/routes": {
+      "title": "Who answers",
+      "steps": [
+        {
+          "id": "here",
+          "title": "On this tetnic",
+          "what": "The models this tetnic runs itself, on its own machine.",
+          "why": "Asking one is metered here and answered here; the words stay with the group.",
+          "does": "A tap makes it the model your chat asks."
+        },
+        {
+          "id": "sessions",
+          "title": "Your sessions",
+          "what": "Your own playground sessions that can answer.",
+          "why": "A session already knows what you were working on together.",
+          "does": "A tap sends the chat to that session."
+        },
+        {
+          "id": "outside",
+          "title": "Outside services",
+          "what": "Services this tetnic is connected to, outside itself.",
+          "why": "Your key is metered here, the thinking is done there.",
+          "does": "A tap makes it the model your chat asks."
+        },
+        {
+          "id": "routes",
+          "title": "Routes to other tetnics",
+          "what": "Models on other tetnics that this one can send the thinking to.",
+          "why": "The chat, its methods and its memories stay here; only the thinking travels.",
+          "does": "A tap sends your chat to that model."
+        },
+        {
+          "id": "mine",
+          "title": "Your other tetnics",
+          "what": "The tetnics you have a key on. The app goes to them directly.",
+          "why": "Then your memories and methods are that tetnic's, not this one's.",
+          "does": "A tap opens a chat there."
+        },
+        {
+          "id": "known",
+          "title": "Tetnics this tetnic knows",
+          "what": "The routes an administrator set up here, each with a name and the models it offers.",
+          "why": "Both tetnics have to know each other before a route works.",
+          "does": "A tap opens its name, the !route you say in a chat, and Remove."
+        },
+        {
+          "id": "introduce",
+          "title": "Yours, not known here yet",
+          "what": "A tetnic of yours that this one does not know yet.",
+          "why": "One tap makes the two know each other, with your administrator key on both.",
+          "does": "Introduce introduces them; after that a chat can be routed."
+        },
+        {
+          "id": "look",
+          "title": "Look there",
+          "what": "The address of another tetnic.",
+          "why": "So you can find a tetnic by address, not only by scanning a code.",
+          "does": "The app asks it who it is and what it runs."
+        }
+      ]
+    },
+    "app/memories": {
+      "title": "Memories",
+      "steps": [
+        {
+          "id": "search",
+          "title": "Search",
+          "what": "One box to search what this tetnic's memories hold.",
+          "why": "Memories are the group's written record; the search is the door to them.",
+          "does": "Two letters start a search; the scope under it narrows it."
+        },
+        {
+          "id": "scope",
+          "title": "Whose memories",
+          "what": "All, This key, or Shared: whose memories you are searching.",
+          "why": "A key sees its own memories, the group's shared ones, and only what it is allowed to read.",
+          "does": "Tap one and the same words are searched there."
+        },
+        {
+          "id": "starts",
+          "title": "Start here",
+          "what": "The pages the group marked as a place to begin.",
+          "why": "So a new person has a door into the library, not a wall of text.",
+          "does": "A tap opens that page. With more than one kind, the words above choose the kind."
+        },
+        {
+          "id": "newest",
+          "title": "Newest",
+          "what": "The memories written most recently.",
+          "why": "To see what the group has been learning lately.",
+          "does": "A tap opens one; Show more lists the rest."
+        },
+        {
+          "id": "important",
+          "title": "Important",
+          "what": "The memories somebody marked as important.",
+          "why": "Marking is a person's judgement, not a score a machine guessed.",
+          "does": "A tap opens one."
+        },
+        {
+          "id": "sessions",
+          "title": "By session",
+          "what": "The memories grouped by the session they were written in.",
+          "why": "A session is one piece of work; its memories belong together.",
+          "does": "A tap lists that session's memories."
+        }
+      ]
+    },
+    "app/markets": {
+      "title": "Markets",
+      "steps": [
+        {
+          "id": "trial",
+          "title": "Trial or real",
+          "what": "The word Trial beside the title means these prices come from a trial exchange: no real money is involved.",
+          "why": "So nobody places an order thinking it is real.",
+          "does": "It is the exchange's own answer, not a guess of the app."
+        },
+        {
+          "id": "find",
+          "title": "Find a market",
+          "what": "One box to narrow the list by name.",
+          "why": "An exchange lists many pairs; you want one.",
+          "does": "It matches the coin, its name and the pair."
+        },
+        {
+          "id": "list",
+          "title": "The markets",
+          "what": "Each pair with its price, the day's small line, and how it moved in 24 hours.",
+          "why": "To see the whole board before opening anything.",
+          "does": "A tap opens that pair with its chart, orders and trades."
+        },
+        {
+          "id": "price",
+          "title": "The price",
+          "what": "The last price, what it moved in 24 hours, and the day's high, low and volume.",
+          "why": "The one number you came for, with what to judge it by.",
+          "does": "Read from the exchange every few seconds while the page is open."
+        },
+        {
+          "id": "range",
+          "title": "Over time, and how it is drawn",
+          "what": "How far back the chart looks, and whether it is a line or candles.",
+          "why": "A day and a month answer different questions.",
+          "does": "Tap a span to redraw; tap the icon to switch between line and candles."
+        },
+        {
+          "id": "chart",
+          "title": "The chart",
+          "what": "The price over the span you chose.",
+          "why": "The shape tells more than one number does.",
+          "does": "If the exchange stops answering, the chart says so and keeps the last prices it gave."
+        },
+        {
+          "id": "book",
+          "title": "Orders and trades",
+          "what": "Who wants to buy and sell at what price, and the trades that happened.",
+          "why": "This is what moves the price you are looking at.",
+          "does": "Tap Orders or Trades to switch."
+        }
+      ]
+    },
+    "app/tetnics": {
+      "title": "My tetnics",
+      "steps": [
+        {
+          "id": "groups",
+          "title": "The group",
+          "what": "A heading per group: the first characters of the group's root, so two tetnics with the same name are easy to tell apart.",
+          "why": "Coins of two groups are never added together, so the app keeps them apart everywhere.",
+          "does": "It is a heading; the rows under it are the tetnics of that group."
+        },
+        {
+          "id": "list",
+          "title": "The tetnics this phone knows",
+          "what": "Each tetnic with its name, whether this phone has an access key there, and the pills Chosen and Admin.",
+          "why": "One tetnic is the one every page works with; this is where you change it.",
+          "does": "A tap makes it the chosen one."
+        },
+        {
+          "id": "buttons",
+          "title": "What you can do with one",
+          "what": "Get an access key, Usage, New key, Rename and Remove.",
+          "why": "A key is what the tetnic knows you by; Remove only forgets it on this phone, it does not touch the group.",
+          "does": "Usage shows the tokens and calls. New key makes another one, with your name on it. Rename is only for this phone."
+        },
+        {
+          "id": "add",
+          "title": "Add a tetnic",
+          "what": "Scan its code, paste one, or type its address.",
+          "why": "One scan is the whole joining: the app fetches its own access key after it.",
+          "does": "An administrator code makes this phone an administrator; a shared code gives a key someone typed for you."
+        }
+      ]
+    },
+    "app/usage": {
+      "title": "Usage",
+      "steps": [
+        {
+          "id": "total",
+          "title": "All your keys together",
+          "what": "Tokens read, tokens written and calls of every key on this phone, in the last 24 hours, hour by hour.",
+          "why": "One number for what the phone has been asking for.",
+          "does": "The tetnic counts the hours of one day; the columns are its answer, not a guess."
+        },
+        {
+          "id": "keys",
+          "title": "Each tetnic",
+          "what": "One row per tetnic you have a key on, with its tokens and calls.",
+          "why": "Work is done for one group at a time, and paid for by that key.",
+          "does": "A tap opens that key's own usage."
+        },
+        {
+          "id": "keycard",
+          "title": "The key",
+          "what": "The key's name, its plan, and what is left on it.",
+          "why": "A key with nothing left is refused; this is where you see it coming.",
+          "does": "It is the tetnic's own answer about this key."
+        },
+        {
+          "id": "load",
+          "title": "Load and Plans",
+          "what": "Load brings more onto the key from a wallet of yours; Plans shows what pays for it.",
+          "why": "A key is a stored value you charge, not a subscription the app can top up by itself.",
+          "does": "Load opens your wallet and finishes there; the key holds more when it is done."
+        },
+        {
+          "id": "figures",
+          "title": "Last 24 hours, or all time",
+          "what": "Tokens and calls, for the day hour by hour, or the whole sum the tetnic keeps.",
+          "why": "The tetnic counts the hours of one day only; everything older is one sum.",
+          "does": "The switch appears when the tetnic has an all-time sum to give."
+        },
+        {
+          "id": "week",
+          "title": "A week of it",
+          "what": "Tokens an hour over the last seven days.",
+          "why": "A day can look odd; a week shows the shape.",
+          "does": "Read from the tetnic when the page opens."
+        },
+        {
+          "id": "money",
+          "title": "What is left",
+          "what": "The money on this key and the plan that pays, in the tetnic's words.",
+          "why": "So you know before a key runs dry.",
+          "does": "Shows how much of the load is used up."
+        },
+        {
+          "id": "methods",
+          "title": "What was called",
+          "what": "Each method the key called, most called first, with what failed.",
+          "why": "When something is wrong, this says which call it was.",
+          "does": "A tetnic of an older build has no list, and then this is not shown."
+        },
+        {
+          "id": "speed",
+          "title": "How fast",
+          "what": "The calls per hour of the last 24 hours, with the middle of the day marked.",
+          "why": "A key that is used shows a shape; a key nobody uses is flat, and a flat key costs nothing.",
+          "does": "It is read from the tetnic's own count of your key, not from the phone."
+        }
+      ]
+    },
+    "app/chain": {
+      "title": "Blockchain",
+      "steps": [
+        {
+          "id": "head",
+          "title": "How far it is",
+          "what": "The newest block this member has.",
+          "why": "Every payment and decision is in a block; a member behind answers with old news.",
+          "does": "It is read from the tetnic each time the page opens."
+        },
+        {
+          "id": "memories",
+          "title": "Memories",
+          "what": "The group's memories, from here.",
+          "why": "They are written on the same chain, so the chain view is a door to them.",
+          "does": "A tap opens the memories page."
+        },
+        {
+          "id": "find",
+          "title": "Find",
+          "what": "A block number, a hash, or a wallet address.",
+          "why": "A payment gives you one of these; this is how you look it up.",
+          "does": "The search goes through the chain and says how far it has looked."
+        },
+        {
+          "id": "hits",
+          "title": "What it found",
+          "what": "Each block that matches, and where it matched: the block's own fingerprint, something inside it, or its content.",
+          "why": "So you know the match is the thing you asked about, not a similar one.",
+          "does": "A tap opens that block."
+        },
+        {
+          "id": "flight",
+          "title": "The flight",
+          "what": "The last blocks drawn as a chain you can turn.",
+          "why": "The shape of the chain, and where the payments are, in one look.",
+          "does": "Tap it to open the flight full screen; tap a block to read it."
+        },
+        {
+          "id": "blocks",
+          "title": "The blocks",
+          "what": "Newest first: the number, what is in it and who signed.",
+          "why": "The plain list, when you want the facts and not the picture.",
+          "does": "A tap opens one block."
+        },
+        {
+          "id": "older",
+          "title": "Older blocks",
+          "what": "The next page back.",
+          "why": "A chain is long; the app reads it a page at a time.",
+          "does": "What is on screen stays, so new blocks on top do not tear a hole in the list."
+        }
+      ]
+    },
+    "app/decisions": {
+      "title": "Decisions",
+      "steps": [
+        {
+          "id": "filter",
+          "title": "All, Open, Decided",
+          "what": "Whether to see every decision, the ones still open, or the ones made.",
+          "why": "An open one is what waits on the group, and you want to see it apart.",
+          "does": "The switch appears when something is open."
+        },
+        {
+          "id": "list",
+          "title": "The decisions",
+          "what": "Newest first: shared memories, what developer keys may do, installed towels.",
+          "why": "These are the things the group decides, not the payments.",
+          "does": "A tap opens one. Unfolded, it stands beside the list."
+        },
+        {
+          "id": "state",
+          "title": "Open or decided",
+          "what": "Whether the group has decided it yet, and what it is about.",
+          "why": "An open one shows only that it was proposed: the text appears when it is decided.",
+          "does": "So nobody can be shown a text that was never agreed."
+        },
+        {
+          "id": "links",
+          "title": "Read the memory, Show the block",
+          "what": "The two doors from a decision: the memory it wrote, and the block that carries it.",
+          "why": "A decision is only real if you can reach its record.",
+          "does": "Each opens the page for it."
+        },
+        {
+          "id": "facts",
+          "title": "Kind, block, when, by whom",
+          "what": "What kind of decision it was, its block, the time, and who signed it.",
+          "why": "Who signed is the point: a decision is attributable or it is nothing.",
+          "does": "The chain gives the block; a time of day is there only when the tetnic gives one."
+        }
+      ]
+    },
+    "app/messages": {
+      "title": "Messages",
+      "steps": [
+        {
+          "id": "state",
+          "title": "Read or waiting",
+          "what": "How many of your messages the model has read, and how many are still waiting.",
+          "why": "A message to a conversation is taken by the tetnic, not sent at once to a person.",
+          "does": "It is the tetnic's own answer."
+        },
+        {
+          "id": "direction",
+          "title": "To you, From you",
+          "what": "Whether to look at what was written to you, what you wrote, or both.",
+          "why": "A conversation has two sides and they get mixed in one list.",
+          "does": "The switch appears when the tetnic tells the direction."
+        },
+        {
+          "id": "list",
+          "title": "The messages",
+          "what": "Newest first, each with who wrote it, when, and whether the model read it.",
+          "why": "So you can see that what you wrote arrived.",
+          "does": "Nothing is counted by the app; a figure the tetnic does not give is not shown."
+        },
+        {
+          "id": "reply",
+          "title": "Reply",
+          "what": "Write more to that conversation.",
+          "why": "The answer goes back into the same conversation, not to a person.",
+          "does": "The tetnic takes it and says so; a refusal is shown in its words."
+        }
+      ]
+    },
+    "app/conversations": {
+      "title": "Conversations",
+      "steps": [
+        {
+          "id": "segments",
+          "title": "Chats, Running, Agents",
+          "what": "Three views of one list: the chats, what is working now, and the agents.",
+          "why": "They are the same conversations seen three ways.",
+          "does": "It opens on Running when something is working."
+        },
+        {
+          "id": "cards",
+          "title": "Each conversation",
+          "what": "Its title, the model, the key it runs on, what it counted, and where it thinks.",
+          "why": "Every conversation belongs to a key, and a key is paid for.",
+          "does": "A working one is lit and has a green light on its picture."
+        },
+        {
+          "id": "send",
+          "title": "Send a message",
+          "what": "Write into that conversation from here.",
+          "why": "So you can answer an agent without opening the chat.",
+          "does": "The tetnic takes it; only a conversation it gave a handle to can be written to."
+        }
+      ]
+    },
+    "app/allconversations": {
+      "title": "All conversations",
+      "steps": [
+        {
+          "id": "segments",
+          "title": "Chats, Running, Agents",
+          "what": "Three views of everything that runs on this tetnic: the chats, what is working now, and the agents.",
+          "why": "As an administrator you look at all of them, not only your own.",
+          "does": "It opens on Running when something is working."
+        },
+        {
+          "id": "cards",
+          "title": "Each conversation",
+          "what": "Its title, the model, the key it runs on, what it counted, and where it thinks.",
+          "why": "This is how you see who is using the tetnic and for what.",
+          "does": "A working one is lit and has a green light on its picture."
+        },
+        {
+          "id": "send",
+          "title": "Send a message",
+          "what": "Write into that conversation from here.",
+          "why": "To reach an agent that is stuck, without opening the chat.",
+          "does": "The tetnic takes it; only a conversation it gave a handle to can be written to."
+        }
+      ]
+    },
+    "app/playground": {
+      "title": "Agents",
+      "steps": [
+        {
+          "id": "new",
+          "title": "New",
+          "what": "Start an agent on this tetnic.",
+          "why": "An agent works on after you close the app; that is what it is for.",
+          "does": "Opens the form for a name and a model."
+        },
+        {
+          "id": "start",
+          "title": "A name and a model",
+          "what": "What the agent is called, and which model it thinks with.",
+          "why": "The name is how you find it again; the model is what it costs.",
+          "does": "Start parks it on the tetnic. It belongs to the key this phone uses."
+        },
+        {
+          "id": "running",
+          "title": "Running",
+          "what": "Each agent: its name, its model, when it was last active, and where it lives.",
+          "why": "The one that worked last is the lit card, so the busy one is obvious.",
+          "does": "A tap on End asks once, then stops it for good."
+        },
+        {
+          "id": "end",
+          "title": "End",
+          "what": "Stop an agent for good.",
+          "why": "An agent that keeps working keeps costing.",
+          "does": "It asks once. It stops answering; what was said stays on the tetnic."
+        },
+        {
+          "id": "ended",
+          "title": "Ended",
+          "what": "The agents that were ended, newest first.",
+          "why": "They stay in the list on purpose, so you can see what ran here.",
+          "does": "Read only; the app offers no way to start an ended one again."
+        }
+      ]
+    },
+    "app/live": {
+      "title": "Live",
+      "steps": [
+        {
+          "id": "stream",
+          "title": "The live stream",
+          "what": "A pill: live, or no answer. It is the tetnic's stream, not the app counting.",
+          "why": "So you know whether what you see is this second, or the last moment it answered.",
+          "does": "When it breaks the app tries again every few seconds and says so."
+        },
+        {
+          "id": "now",
+          "title": "This second",
+          "what": "How many answers are being written, how many tokens a second, connections, calls in a minute, routed, failed.",
+          "why": "The one glance that says whether the tetnic is busy or idle.",
+          "does": "A failure in the last minute is said here, and the log says why."
+        },
+        {
+          "id": "running",
+          "title": "Being answered",
+          "what": "Each request being answered now: who, with what model, where it thinks, how far it got.",
+          "why": "When someone says it is slow, this shows what is taking the machine.",
+          "does": "Read from the live stream, updated as it comes."
+        },
+        {
+          "id": "calls",
+          "title": "Calls, last 5 minutes",
+          "what": "Which kinds of call were made, most first, with a small line of the last seconds.",
+          "why": "To see what the tetnic has been asked for, by kind.",
+          "does": "Counted by the tetnic; a kind it does not report is not shown."
+        },
+        {
+          "id": "playground",
+          "title": "Playground",
+          "what": "The agent sessions living on this tetnic and whether each is at work.",
+          "why": "They keep running when nobody is watching, and they use the machine.",
+          "does": "Their names, models and how long since they were last active."
+        },
+        {
+          "id": "machines",
+          "title": "Machines",
+          "what": "Each machine that member runs on: its load, memory and disk.",
+          "why": "A member is a program on a machine; when the machine is short, everything is slow.",
+          "does": "One tile per machine, updated as the stream comes."
+        }
+      ]
+    },
+    "app/log": {
+      "title": "Log",
+      "steps": [
+        {
+          "id": "level",
+          "title": "All, Info, Warnings, Errors",
+          "what": "Which kinds of line to show.",
+          "why": "An error is what you want when something is wrong; the rest is noise.",
+          "does": "The tetnic filters them, not the app."
+        },
+        {
+          "id": "find",
+          "title": "Find in the log",
+          "what": "A word to look for in the lines.",
+          "why": "A log is long and the sentence you need has one word in it.",
+          "does": "It waits a moment after you stop typing, then asks again."
+        },
+        {
+          "id": "lines",
+          "title": "The lines",
+          "what": "Newest first: the time, the level, what wrote it, and the message.",
+          "why": "This is what the tetnic wrote down about itself.",
+          "does": "Read again every few seconds; an error line is red, a warning amber."
+        }
+      ]
+    },
+    "app/allkeys": {
+      "title": "All access keys",
+      "steps": [
+        {
+          "id": "list",
+          "title": "Every key here",
+          "what": "All the keys of this tetnic, not only yours: label, whose it is, its roles, and what it used.",
+          "why": "Administration is knowing who is using the tetnic.",
+          "does": "A tap opens one key. The search and the switches sort and filter the list."
+        },
+        {
+          "id": "card",
+          "title": "The key",
+          "what": "Its label, owner, what is left on it, and its roles.",
+          "why": "A key is a way to spend; you need to see whose it is and what it may do.",
+          "does": "The tetnic's own answer about that key."
+        },
+        {
+          "id": "figures",
+          "title": "What it did",
+          "what": "Its calls, tokens read and tokens written.",
+          "why": "To see how much a key is really used.",
+          "does": "Read from the tetnic."
+        },
+        {
+          "id": "roles",
+          "title": "What this key may do",
+          "what": "Each role with a switch: models, exchange, agent, memories, administration.",
+          "why": "A key that only chats cannot spend your money. Administration is the whole tetnic.",
+          "does": "A switch asks for the phone's unlock, then the group decides it."
+        },
+        {
+          "id": "end",
+          "title": "End this key",
+          "what": "Stop a key for good.",
+          "why": "A lost phone or a leaked key is stopped here.",
+          "does": "It asks once. The key answers nothing after that; what it did stays on the chain."
+        }
+      ]
+    },
+    "app/phones": {
+      "title": "Phones",
+      "steps": [
+        {
+          "id": "list",
+          "title": "The phones that administer",
+          "what": "Each phone that may sign in to the administration here and make access keys, with when it was added and when it last came.",
+          "why": "These are the phones that can give out keys, so they are the ones to watch.",
+          "does": "A phone joins this list by signing in with an administrator code, not from here."
+        },
+        {
+          "id": "remove",
+          "title": "Remove",
+          "what": "Take a phone off the list.",
+          "why": "A sold or lost phone must not be able to make keys.",
+          "does": "It asks once. The keys that phone made stay until you end them."
+        }
+      ]
+    },
+    "app/devkeys": {
+      "title": "Developer keys",
+      "steps": [
+        {
+          "id": "list",
+          "title": "The developer keys",
+          "what": "The keys this tetnic stores, and the others the chain knows, each with what it may do.",
+          "why": "A developer key signs towels and blockchain memories, so it can put code and memory into the group.",
+          "does": "A tap shows one key and its switches."
+        },
+        {
+          "id": "here",
+          "title": "On this tetnic",
+          "what": "Whether this tetnic may sign with the key.",
+          "why": "Only this tetnic: every member decides for itself. Allowing it takes the key's password once.",
+          "does": "The switch is a setting of this tetnic alone."
+        },
+        {
+          "id": "group",
+          "title": "For the whole group",
+          "what": "Two rights written on the chain: the group takes memories this key signed, and towels it installs.",
+          "why": "These are decided once for every member, not per machine.",
+          "does": "A change is a proposal: it says the group is deciding, and shows the answer when it comes."
+        },
+        {
+          "id": "key",
+          "title": "The key",
+          "what": "Its fingerprint, its scope and the root key it belongs to.",
+          "why": "So you can check you are allowing the key you mean, not one with a similar name.",
+          "does": "Read from the tetnic and the chain."
+        }
+      ]
+    },
+    "app/about": {
+      "title": "About",
+      "steps": [
+        {
+          "id": "version",
+          "title": "This app",
+          "what": "Its name and the version and build number of this build.",
+          "why": "When something is wrong, the first question is which version you have.",
+          "does": "It is the number the build was made with, not one read from a server."
+        },
+        {
+          "id": "selftest",
+          "title": "Self-test",
+          "what": "A test of the wallet layer on this phone: the keys, the addresses and the signing.",
+          "why": "Money is made of keys; you want to know the phone does the arithmetic right.",
+          "does": "Run it and it lists each check with what it found, on this make and Android version."
+        },
+        {
+          "id": "licences",
+          "title": "Licences of the fonts",
+          "what": "The two fonts the app bundles and the terms they come under.",
+          "why": "They are someone else's work, given under a licence that asks to be named.",
+          "does": "The text of the licence, as it is shipped."
+        }
+      ]
+    },
+    "app/venues": {
+      "title": "Exchanges",
+      "steps": [
+        {
+          "id": "list",
+          "title": "The exchanges",
+          "what": "Every exchange the app knows: the one your chosen tetnic trades on, and any you added.",
+          "why": "Markets come from an exchange; the tetnic's own one is always there.",
+          "does": "A tap opens its markets. A trial one says so."
+        },
+        {
+          "id": "add",
+          "title": "Add an exchange",
+          "what": "Its address, and a name if you want one.",
+          "why": "So you can look at a market that is not part of your tetnics.",
+          "does": "It is stored on this phone only, and Remove takes it away again."
+        }
+      ]
+    },
+    "app/bootstrap": {
+      "title": "Connect a tetnic",
+      "steps": [
+        {
+          "id": "scan",
+          "title": "The code",
+          "what": "The camera looks for the code of a tetnic: on its box, on its portal, or one someone sent you.",
+          "why": "One scan is the whole joining. You do not type an address and you do not choose a key.",
+          "does": "An administrator code makes this phone an administrator and fetches its own access key; a shared code gives a key someone made for you. A wallet address is taken as a payment instead."
+        }
+      ]
+    },
+    "app/send": {
+      "title": "Send",
+      "steps": [
+        {
+          "id": "from",
+          "title": "Paying from",
+          "what": "The wallet the coins go out of, with what is in it and who keeps its key.",
+          "why": "A wallet kept on this phone only you can sign; one kept by the tetnic signs for you, and its administrators can use it too.",
+          "does": "With more than one wallet of this group, tapping it chooses another. A scanned or pasted address of another group changes the paying wallet by itself, when you have a wallet in that group."
+        },
+        {
+          "id": "to",
+          "title": "To",
+          "what": "The address to pay to. Paste, scan, or tap one of your own wallets.",
+          "why": "Most money is lost here, and a payment cannot be taken back.",
+          "does": "It says when the address is complete, and refuses one from another group when you have no wallet there: coins of this group stay in this group. If you do have one there, the address chooses it for you — check the wallet above before you go on."
+        },
+        {
+          "id": "amount",
+          "title": "Amount",
+          "what": "How many coins.",
+          "why": "So the number is said once, in the open, before anything is signed.",
+          "does": "It says at once when the wallet does not hold that much."
+        },
+        {
+          "id": "go",
+          "title": "Scan and Continue",
+          "what": "Scan reads a code with the camera; Continue takes you to the check.",
+          "why": "Nothing is sent from this page.",
+          "does": "Continue stays dark until the address and the amount are both good."
+        },
+        {
+          "id": "check",
+          "title": "You send",
+          "what": "The whole payment in one number: what, from where, to whom.",
+          "why": "This is the last page before the money moves.",
+          "does": "It is what gets signed, so what you read is what goes."
+        },
+        {
+          "id": "compare",
+          "title": "The address, in fours",
+          "what": "The address split into groups of four letters, some of them brighter than the rest.",
+          "why": "Reading a long address out loud, or across a room, is where money is lost.",
+          "does": "Compare the bright letters with what you were given, one by one."
+        },
+        {
+          "id": "send",
+          "title": "Send",
+          "what": "The last step. A payment cannot be taken back.",
+          "why": "So the phone asks for you: your finger for a key of the phone, the unlock for a key the tetnic keeps.",
+          "does": "One payment has one number: if no answer comes, try again HERE and it never pays twice. If you left this page, look in the wallet first whether it went out."
+        }
+      ]
+    },
+    "app/receive": {
+      "title": "Receive",
+      "steps": [
+        {
+          "id": "wallet",
+          "title": "The wallet",
+          "what": "Which wallet is receiving, and what it holds.",
+          "why": "Coins of two groups are never mixed, so you say which one you mean.",
+          "does": "Read again every two seconds, so money shows up as it comes."
+        },
+        {
+          "id": "address",
+          "title": "Your address",
+          "what": "The address, in fours, for reading aloud.",
+          "why": "So you can check what someone typed, letter by letter.",
+          "does": "Only coins of this group can come to this address."
+        },
+        {
+          "id": "ask",
+          "title": "Ask for",
+          "what": "An amount to put with the address.",
+          "why": "So the payer's app fills the number in, instead of you trusting them to.",
+          "does": "It goes into the code and into what you copy or share."
+        },
+        {
+          "id": "share",
+          "title": "Copy and Share",
+          "what": "Copy the address, or send it with the phone's own share.",
+          "why": "The safe way to give an address is never to type it.",
+          "does": "What goes out is the address, with the amount if you asked for one."
+        },
+        {
+          "id": "code",
+          "title": "The code",
+          "what": "The code a scanner reads, with the group's sign in the middle.",
+          "why": "One scan beats typing an address, and typing is where money is lost.",
+          "does": "The sign hides a few squares; the code is built so a quarter of it can be missing and still read."
+        },
+        {
+          "id": "arrived",
+          "title": "Arrived",
+          "what": "A card that appears the moment coins come in, with how much.",
+          "why": "So you do not have to refresh and hope.",
+          "does": "It counts what came since you opened this page."
+        }
+      ]
+    },
+    "app/login": {
+      "title": "Sign in to a portal",
+      "steps": [
+        {
+          "id": "who",
+          "title": "Who is asking",
+          "what": "The page you opened, the browser, where the question came from, and how long the code stays open.",
+          "why": "A sign-in approval is a door: you look at who is knocking before you open it.",
+          "does": "The tetnic answers these, not the app."
+        },
+        {
+          "id": "key",
+          "title": "What signs it",
+          "what": "The key this phone keeps for this tetnic. It cannot move money.",
+          "why": "So approving a login can never pay anybody.",
+          "does": "The answer is signed on this phone, after your unlock, and sent to the tetnic."
+        },
+        {
+          "id": "approve",
+          "title": "Approve with fingerprint",
+          "what": "Yes, that was me opening the page.",
+          "why": "The phone asks for you, not for a password.",
+          "does": "Your fingerprint signs the answer; the page on your computer opens by itself."
+        },
+        {
+          "id": "deny",
+          "title": "This is not me",
+          "what": "No. Refuse it.",
+          "why": "If you did not open that page, someone else is trying to get in.",
+          "does": "Nobody is signed in. Tell the administrator of your group."
+        },
+        {
+          "id": "again",
+          "title": "Scan another code",
+          "what": "Start again with a different code.",
+          "why": "One code is one question, and you may answer several.",
+          "does": "The camera opens again."
+        }
+      ]
+    },
+    "app/deepthink": {
+      "title": "Deep thinking",
+      "steps": [
+        {
+          "id": "sentence",
+          "title": "What this page is",
+          "what": "One sentence that says what the page shows, in plain words.",
+          "why": "So a person who has never seen deep thinking knows what they are looking at before anything moves.",
+          "does": "It changes when there is nothing to think about, and when this tetnic cannot do it yet."
+        },
+        {
+          "id": "curves",
+          "title": "How fast each mind writes",
+          "what": "One line for each mind: tokens per second, measured between two answers a second apart.",
+          "why": "Speed tells you a mind is working now, and where it has stalled.",
+          "does": "A mind with no second answer has no line. Nothing here is animated from imagination."
+        },
+        {
+          "id": "regions",
+          "title": "The minds",
+          "what": "One shape for each mind that is working, in its own colour, and an outline for each seat that is free.",
+          "why": "You see how many minds your question opened, and how much room is left on the machine.",
+          "does": "A shape lights up while that mind's tokens grow; a failed mind is grey."
+        },
+        {
+          "id": "words",
+          "title": "What a mind is saying",
+          "what": "The last line each mind wrote, at most 120 characters.",
+          "why": "The point of deep thinking is the thinking, not the picture.",
+          "does": "It updates as the mind writes. The full answer comes in the chat."
+        },
+        {
+          "id": "seats",
+          "title": "Seats free",
+          "what": "How many of this tetnic's thinking seats are free, out of how many it has.",
+          "why": "A question that needs four minds waits when only two seats are free.",
+          "does": "Counted by the tetnic and shown as it answered."
+        }
+      ]
+    },
+    "app/research": {
+      "title": "Research",
+      "steps": [
+        {
+          "id": "title",
+          "title": "Research",
+          "what": "One page with three parts: deep thinking, what the group remembers, and what the group has decided.",
+          "why": "So the things worth showing off are in one place, on the phone.",
+          "does": "Each part opens on its own; nothing here is hidden, and nothing here is a promise of what is not built."
+        },
+        {
+          "id": "deep",
+          "title": "Deep thinking",
+          "what": "A model forks into several minds, they think about your question at the same time, each with a part of its own, and then they are one again and answer.",
+          "why": "A hard question is usually answered badly by the first answer that comes to mind.",
+          "does": "Ask something, open every mind, and turn the knobs: how many minds, whether they fork again, and how long they get."
+        },
+        {
+          "id": "memory",
+          "title": "Blockchain memory",
+          "what": "A memory that belongs to the whole group: proposed, checked by the tetnics of the group, signed by enough of them.",
+          "why": "After that nobody can change it: no person, and no AI alone. Anyone can check it.",
+          "does": "Choose one and its words appear beside the proof: who signed, how many were needed, and which checks were made."
+        },
+        {
+          "id": "consensus",
+          "title": "AI consensus",
+          "what": "A decision needs a quorum: enough members of the group must sign, or there is no decision.",
+          "why": "One model can be wrong, or be talked into something. When several must agree before anything comes out, no single one can decide.",
+          "does": "Every decision carries proof a program can check by itself and then act on."
+        },
+        {
+          "id": "proof",
+          "title": "The proof",
+          "what": "Beside whatever you chose: the signatures, how many seats signed of how many, and how many were needed.",
+          "why": "The point is that you can check it, not that you must trust it.",
+          "does": "A signature that was not checked says 'not checked'. A number nobody measured is left blank, never written as zero."
+        },
+        {
+          "id": "preview",
+          "title": "What works today",
+          "what": "This is a preview. Today every member checks that a proposal follows the rules, and the group signs it.",
+          "why": "So you know what you are looking at, and what is coming.",
+          "does": "Next, the models of the members judge what a proposal says before their tetnic signs."
+        }
+      ]
+    }
+  }
+}

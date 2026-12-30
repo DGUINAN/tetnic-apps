@@ -1,0 +1,11 @@
+# The iPhone's cinterop binding for the wallet's seeded keypair library (Prax, 2026-12-27).
+# The derivation is android/app/src/main/cpp/walletkeys/walletkeys_core.inc — the same code Android compiles.
+#
+# Wired in ios/shared/build.gradle.kts, behind ONE switch: set WALLETKEYS_LIB_DIR to the folder build-ios.sh
+# prints; each target takes its own slice from there. When it is set, the cinterop is added
+# and src/iosWalletKeys/kotlin/…/WalletKeysNative.kt is compiled in place of src/iosNoWalletKeys. When it is not,
+# the stub stays and says the library is not built — no key is ever made up.
+package = walletkeys.native
+headers = walletkeys_ios.h
+staticLibraries = libtetnicwalletkeys.a
+linkerOpts = -lz

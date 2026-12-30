@@ -1,0 +1,18 @@
+**/test/**               # remote control for the Android test phones
+**/AnswerService.kt
+**/MainActivity.kt
+**/SelfTest.kt
+**/OqsJNI.kt             # C libraries, not built for the iPhone yet
+**/WalletKeysNative.kt
+**/LoginKey.kt
+**/PhoneUnlock.kt
+**/WalletSecureStore.kt
+**/PhoneTokenStore.kt
+**/WalletStore.kt
+**/Keys.kt              # BLS keys: libmcljava is not built for the iPhone, and the crypto library is frozen (Claude, 2026-12-25)
+**/FalconKey.kt          # Falcon-512 keys: liboqs is not built for the iPhone; the iOS seal is Claude's call, not mine to invent
+**/TetnicEntry.kt       # iOS version beside it: the tokens seal with AccessKeySeal, no Android Keystore
+**/QrScanner.kt          # CameraX + ZXing on Android; AVFoundation on the iPhone
+**/GalleryQrScan.kt      # Android media picker; PHPickerViewController on the iPhone
+**/QrDecode.kt           # ZXing on Android; CoreImage detection on the iPhone
+**/Links.kt              # WebView on Android; WKWebView on the iPhone

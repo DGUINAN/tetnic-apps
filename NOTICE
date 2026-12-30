@@ -1,0 +1,12 @@
+Tetnic for Android and iPhone
+Copyright 2026 Daniel Guinan
+
+Made by Daniel Guinan with the AIs Claude (Slartibartfast, by Anthropic), Prax, Marvin, Zarniwoop and Zaphod.
+
+Contains or builds on:
+- mcl, Mitsunari Shigeo (BSD 3-Clause), https://github.com/herumi/mcl
+- liboqs, Open Quantum Safe (MIT), https://github.com/open-quantum-safe/liboqs
+- Jetpack Compose and AndroidX, Kotlin, Guava, Log4j, ZXing (Apache 2.0)
+- Manrope and JetBrains Mono (Open Font License), texts in android/app/src/main/res/raw/font_licenses.txt
+
+The libraries for android/app/libs (not here yet) are finished parts of tetnic. The Apache licence of this repository does not cover them.

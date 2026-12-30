@@ -1,0 +1,145 @@
+{
+  "generator": "PaymentAddressTest (tetnic-wallets android/tools/golden-vectors)",
+  "description": "Golden vectors for the payment address URI parser . Shared across platforms (Kotlin + iOS) so two implementations cannot diverge on grammar.",
+  "grammar": "payment-address = \"tetnic:\" address [ \"?\" query ]\naddress         = [ \"b58:\" ] 1*BASE58      ; 56 raw bytes: chainId(32) \u2016 hash(20) \u2016 chk(4)\nquery           = param *( \"&\" param )\nparam           = \"amount\" \"=\" 1*DIGIT     ; integer MINOR units, never a decimal point\n                | \"memo\"   \"=\" pct-encoded ; see P-5",
+  "validation_order": "prefix \u2192 address shape (incl. checksum) \u2192 amount \u2192 memo \u2192 duplicate/unknown params (P-8)",
+  "validation_order_note": "No URI checksum \u2014 the address's own 4-byte SHA256d checksum runs as part of address shape (inside parseWalletAddress). The chain id is inside the address, so a wrong-chain address is a different 56 bytes whose own checksum fails.",
+  "real_addresses": {
+    "chainId1": "b58:4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw",
+    "chainId2": "b58:3ELeRTTg5W5hAYaEFznzFV1jknNFkjHqS8ytwvQEQP1Z",
+    "addr1": "b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd",
+    "addr2": "b58:u3WHpnwfyaTxxXq8hfD4iY7kTaZpVjQxh3KLmovwibKX7bs66HBS5oFdBpZDwVkT8P8gv4m4V4iT",
+    "note": "Generated via a tetnic on a lab chain. addr1 and addr2 are on different chains (chainId1 vs chainId2)."
+  },
+  "vectors": [
+    {
+      "name": "valid-real-address",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd",
+      "expected": {
+        "address": "b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd",
+        "amount": null,
+        "memo": null
+      },
+      "note": "Real 56-byte address, chainId1."
+    },
+    {
+      "name": "valid-real-address-with-amount",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?amount=1000000",
+      "expected": {
+        "address": "b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd",
+        "amount": "1000000",
+        "memo": null
+      }
+    },
+    {
+      "name": "valid-real-address-with-memo",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?memo=hello%20world",
+      "expected": {
+        "address": "b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd",
+        "amount": null,
+        "memo": "hello world"
+      }
+    },
+    {
+      "name": "valid-real-address-with-amount-and-memo",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?amount=500&memo=test%20memo",
+      "expected": {
+        "address": "b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd",
+        "amount": "500",
+        "memo": "test memo"
+      }
+    },
+    {
+      "name": "wrong-length-address-refused",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxn",
+      "expected": {
+        "refused": true,
+        "reason": "WrongLength"
+      },
+      "note": "Truncated address \u2014 wrong length."
+    },
+    {
+      "name": "corrupted-checksum-address-refused",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7LvA",
+      "expected": {
+        "refused": true,
+        "reason": "ChecksumMismatch"
+      },
+      "note": "Valid length, corrupted checksum \u2014 the address's own SHA256d check fails."
+    },
+    {
+      "name": "address-from-another-chain",
+      "input": "tetnic:b58:u3WHpnwfyaTxxXq8hfD4iY7kTaZpVjQxh3KLmovwibKX7bs66HBS5oFdBpZDwVkT8P8gv4m4V4iT",
+      "expected": {
+        "address": "b58:u3WHpnwfyaTxxXq8hfD4iY7kTaZpVjQxh3KLmovwibKX7bs66HBS5oFdBpZDwVkT8P8gv4m4V4iT",
+        "amount": null,
+        "memo": null
+      },
+      "note": "Structurally valid, different chainId \u2014 should parse, then be refused by chain check (P-3). The two refusals must be distinguishable, per P-7."
+    },
+    {
+      "name": "missing-prefix-refused",
+      "input": "b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd",
+      "expected": {
+        "refused": true,
+        "reason": "Malformed"
+      }
+    },
+    {
+      "name": "invalid-address-refused",
+      "input": "tetnic:not-base58!",
+      "expected": {
+        "refused": true,
+        "reason": "Malformed"
+      }
+    },
+    {
+      "name": "amount-with-decimal-point-refused",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?amount=1.5",
+      "expected": {
+        "refused": true,
+        "reason": "BadAmount"
+      }
+    },
+    {
+      "name": "amount-with-exponent-refused",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?amount=1e3",
+      "expected": {
+        "refused": true,
+        "reason": "BadAmount"
+      }
+    },
+    {
+      "name": "amount-with-leading-zero-refused",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?amount=01",
+      "expected": {
+        "refused": true,
+        "reason": "BadAmount"
+      }
+    },
+    {
+      "name": "amount-with-leading-plus-refused",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?amount=+1",
+      "expected": {
+        "refused": true,
+        "reason": "BadAmount"
+      }
+    },
+    {
+      "name": "duplicate-params-refused",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?amount=1&amount=2",
+      "expected": {
+        "refused": true,
+        "reason": "DuplicateParam"
+      }
+    },
+    {
+      "name": "unknown-query-param-refused",
+      "input": "tetnic:b58:2apRYtTapp7LLzceWFB55nwEfxiMdbp3MdEnp1mRbnbPB9JcnocXPM3p9bsicaAmxntVspBK7Lvd?unknown=1",
+      "expected": {
+        "refused": true,
+        "reason": "Malformed"
+      }
+    }
+  ]
+}

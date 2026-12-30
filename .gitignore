@@ -1,0 +1,14 @@
+# keys never live in a repository — DEC-22: session keys and wallet keys stay on device
+*.keypair
+*.keychain
+*.pem
+wallet-data/
+keystore/
+*.jks
+*.mobileprovision
+# build output
+build/
+.gradle/
+DerivedData/
+node_modules/
+local.properties

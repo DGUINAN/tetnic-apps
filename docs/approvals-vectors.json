@@ -1,0 +1,11 @@
+{
+ "_note": "Phone approvals v1 shared test vectors (tetnic PhoneApprovals 2026-12-06). TEST KEY ONLY. ECDSA sigs are randomized: verify the given sig, and check your own sig verifies; compare canonical bytes exactly.",
+ "alg": "ES256",
+ "private_scalar_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+ "pubkey_spki_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==",
+ "phone_id": "5a7a78cca4a0f420",
+ "tetnic_id": "0123456789abcdef0123456789abcdef",
+ "pairing": {"code": "00112233445566778899aabbccddeeff", "canonical_utf8": "tetnic-pair-v1\n0123456789abcdef0123456789abcdef\n00112233445566778899aabbccddeeff\n5a7a78cca4a0f420d9bc62bb669c3c2759e39f723d3ae10dcbe0f0815a07ecd4", "sig_der_b64": "MEYCIQC3KLkStN5h0R0V7wKCm5IA149mJbE7p7PFC41qkc8aMwIhAJiypLP13odrH8msMvp99Lrjds4x9huYYSEO7VQDpT8X"},
+ "approval": {"id": "a1b2c3d4e5f60718293a4b5c6d7e8f90", "nonce": "ffeeddccbbaa99887766554433221100", "purpose": "login", "details_json": "{\"surface\":\"admin\",\"ip\":\"100.64.0.7\",\"browser\":\"Firefox/140\",\"forwarded_for\":null}", "decision": "approved", "expires": 1796520000000, "canonical_utf8": "tetnic-approval-v1\n0123456789abcdef0123456789abcdef\na1b2c3d4e5f60718293a4b5c6d7e8f90\nffeeddccbbaa99887766554433221100\nlogin\n8799a0a8e9b9385c09746dc69ec25778830da6bb26998beb0fa76ae56413c04b\napproved\n1796520000000", "sig_der_b64": "MEUCIQD34GLi3VXfRFetK119H7xOnlVmMgECTKQE2kMWP/TuuQIgOmyQ5pXU9wNi/cHbuKRf5p8TpwYEeyb5Ct9WzEjQNz8="},
+ "uris": {"pair": "tetnic-pair:v1?u=https%3A%2F%2Fhal.tail1234.ts.net&c=00112233445566778899aabbccddeeff&t=0123456789abcdef0123456789abcdef&r=admin", "approve": "tetnic-approve:v1?u=https%3A%2F%2Fhal.tail1234.ts.net&a=a1b2c3d4e5f60718293a4b5c6d7e8f90&n=ffeeddccbbaa99887766554433221100"}
+}

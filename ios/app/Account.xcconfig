@@ -1,0 +1,5 @@
+// Building it yourself: put your own values here. Nothing else in the project has to change.
+// The team: Xcode > Settings > Accounts > your account > Team ID. A free Apple account is enough; the app then runs for 7 days, press Run again.
+DEVELOPMENT_TEAM =
+// Apple wants a name that nobody has used yet, for example com.yourname.tetnic
+PRODUCT_BUNDLE_IDENTIFIER = io.vogsphere.tetnic.wallet
